@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPulse AI — Competitive & Strategic Intelligence</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script href="https://cdn.jsdelivr.net/npm/chart.js" src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="brand-text">
+                    <h1>MarketPulse AI</h1>
+                    <span>Competitive Intelligence</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="switchTab('overview')">
+                    <i class="fa-solid fa-chart-line"></i> Executive Overview
+                </button>
+                <button class="nav-item" onclick="switchTab('competitors')">
+                    <i class="fa-solid fa-globe"></i> Competitor Tracker
+                </button>
+                <button class="nav-item" onclick="switchTab('sentiment')">
+                    <i class="fa-solid fa-face-smile"></i> Sentiment Analysis
+                </button>
+                <button class="nav-item" onclick="switchTab('trends')">
+                    <i class="fa-solid fa-arrow-trend-up"></i> Trend Intelligence
+                </button>
+                <button class="nav-item" onclick="switchTab('strategic')">
+                    <i class="fa-solid fa-shield-halved"></i> Strategic SWOT & Map
+                </button>
+                <button class="nav-item" onclick="switchTab('briefings')">
+                    <i class="fa-solid fa-file-invoice"></i> Intelligence Briefings
+                </button>
+                <button class="nav-item" id="nav-news-search" onclick="switchTab('news-search')">
+                    <i class="fa-solid fa-newspaper"></i> Industry News Search
+                </button>
+                <button class="nav-item" onclick="switchTab('controls')">
+                    <i class="fa-solid fa-sliders"></i> Control Center
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>Monitoring Agent Active</span>
+                </div>
+                <div class="version">Version 1.0</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="global-search" placeholder="Search integrated intelligence...">
+                </div>
+                <div class="header-profile">
+                    <div class="stat-badge"><i class="fa-solid fa-server text-cyan"></i> API Connected</div>
+                    <button class="btn btn-primary" onclick="triggerPipelineRun()">
+                        <i class="fa-solid fa-rotate"></i> Run Pipeline
+                    </button>
+                </div>
+            </header>
+
+            <!-- TABS CONTENT -->
+            <!-- Tab: Overview -->
+            <section id="tab-overview" class="tab-pane active">
+                <div class="welcome-banner">
+                    <div>
+                        <h2>Executive Summary Dashboard</h2>
+                        <p>Aggregating market signals, tracking competitor movements, and synthesizing strategic recommendations.</p>
+                    </div>
+                    <div class="date-badge" id="current-date-badge">June 2026</div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card" onclick="switchTab('competitors')">
+                        <div class="metric-icon bg-cyan-dim"><i class="fa-solid fa-laptop-code text-cyan"></i></div>
+                        <div class="metric-info">
+                            <h3>Crawled Snapshots</h3>
+                            <span class="metric-val" id="stat-snapshots">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card" onclick="switchTab('sentiment')">
+                        <div class="metric-icon bg-purple-dim"><i class="fa-solid fa-message text-purple"></i></div>
+                        <div class="metric-info">
+                            <h3>Reviews Aggregated</h3>
+                            <span class="metric-val" id="stat-reviews">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card" onclick="switchTab('trends')">
+                        <div class="metric-icon bg-coral-dim"><i class="fa-solid fa-rss text-coral"></i></div>
+                        <div class="metric-info">
+                            <h3>Trend Signals</h3>
+                            <span class="metric-val" id="stat-trends">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card" onclick="switchTab('strategic')">
+                        <div class="metric-icon bg-green-dim"><i class="fa-solid fa-lightbulb text-green"></i></div>
+                        <div class="metric-info">
+                            <h3>Strategic Insights</h3>
+                            <span class="metric-val" id="stat-insights">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-layout">
+                    <div class="dashboard-left">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>Net Sentiment Benchmark</h3>
+                                <span class="badge">90-Day Range</span>
+                            </div>
+                            <div class="chart-container" style="position: relative; height:240px;">
+                                <canvas id="chart-sentiment-overview"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>Weekly Executive Commentary</h3>
+                                <span class="badge bg-purple-dim text-purple">AI Generated</span>
+                            </div>
+                            <p class="summary-para" id="overview-synthesis-summary">Loading weekly executive strategic summary...</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-right">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>Active Competitors Status</h3>
+                            </div>
+                            <div class="competitor-list-table-wrapper">
+                                <table class="table" id="table-overview-competitors">
+                                    <thead>
+                                        <tr>
+                                            <th>Competitor</th>
+                                            <th>Priority</th>
+                                            <th>Reviews Rating</th>
+                                            <th>Crawl Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Competitors rendered dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>Critical Threats Matrix</h3>
+                                <span class="text-coral"><i class="fa-solid fa-circle-exclamation"></i> Immediate Alerts</span>
+                            </div>
+                            <div class="threat-alert-box" id="threat-list">
+                                <!-- Alerts rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Competitors -->
+            <section id="tab-competitors" class="tab-pane">
+                <div class="welcome-banner" style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2>Competitor Monitor Log</h2>
+                        <p>Log of captured home page diffs, news reports, and strategic job openings.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="showAddCompetitorModal()">
+                        <i class="fa-solid fa-plus"></i> Add Competitor
+                    </button>
+                </div>
+
+                <div class="grid-2-cols">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3>Captured Website Snapshots</h3>
+                        </div>
+                        <div class="snapshot-timeline" id="snapshot-timeline-list">
+                            <!-- Timelines rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3>Competitor Job Priorities & Roadmap Intel</h3>
+                        </div>
+                        <div class="job-list" id="job-listings-list">
+                            <!-- Job listings rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Sentiment -->
+            <section id="tab-sentiment" class="tab-pane">
+                <div class="section-title">
+                    <h2>Review Aggregation & Sentiment Analysis</h2>
+                    <p>Standardized customer reviews from G2, Capterra, and Trustpilot analyzed for core sentiments and topics.</p>
+                </div>
+
+                <div class="dashboard-layout">
+                    <div class="dashboard-left">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>Comparative Sentiment Scores</h3>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="chart-sentiment-detail"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>Top Core Themes</h3>
+                            </div>
+                            <div class="themes-grid" id="sentiment-themes-container">
+                                <!-- Themes -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-right">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3>Atomic Review Pipeline</h3>
+                            </div>
+                            <div class="reviews-feed" id="reviews-feed-container">
+                                <!-- Reviews -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Trends -->
+            <section id="tab-trends" class="tab-pane">
+                <div class="section-title">
+                    <h2>Industry Trend Identification & Forecasting</h2>
+                    <p>Evaluating signal velocities to project future market directions at 30, 60, and 90-day intervals.</p>
+                </div>
+
+                <div class="grid-3-cols" id="trend-forecasts-cards">
+                    <!-- Trend Forecast Cards -->
+                </div>
+
+                <div class="glass-card mt-20">
+                    <div class="card-header">
+                        <h3>Trend-to-Opportunity Mappings</h3>
+                        <span class="badge bg-green-dim text-green">TAM Impact Evaluated</span>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Core Trend</th>
+                                <th>Impact Classification</th>
+                                <th>Target Opportunity</th>
+                                <th>Est. TAM Impact</th>
+                                <th>Required Capability</th>
+                                <th>Strategic Owner</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-opportunity-mappings">
+                            <!-- Opportunity rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tab: Strategic -->
+            <section id="tab-strategic" class="tab-pane">
+                <div class="section-title">
+                    <h2>Strategic Insight Synthesis & Positioning</h2>
+                    <p>Correlating signal inputs into SWOT evaluations and competitive coordinates.</p>
+                </div>
+
+                <div class="grid-2-cols-swot">
+                    <!-- SWOT matrix -->
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3>Competitive Coordinate Grid</h3>
+                            <span>Niche vs Broad | Simple vs Complex</span>
+                        </div>
+                        <div class="chart-container-pos" style="position: relative; height: 350px;">
+                            <canvas id="chart-positioning-grid"></canvas>
+                        </div>
+                        <p class="whitespace-para text-muted mt-10" id="strategic-whitespace-text"></p>
+                    </div>
+
+                    <div class="swot-matrix">
+                        <div class="swot-quadrant bg-green-dim border-green">
+                            <div class="swot-label text-green"><i class="fa-solid fa-dumbbell"></i> Strengths</div>
+                            <ul id="swot-strengths"></ul>
+                        </div>
+                        <div class="swot-quadrant bg-coral-dim border-coral">
+                            <div class="swot-label text-coral"><i class="fa-solid fa-circle-minus"></i> Weaknesses</div>
+                            <ul id="swot-weaknesses"></ul>
+                        </div>
+                        <div class="swot-quadrant bg-cyan-dim border-cyan">
+                            <div class="swot-label text-cyan"><i class="fa-solid fa-compass"></i> Opportunities</div>
+                            <ul id="swot-opportunities"></ul>
+                        </div>
+                        <div class="swot-quadrant bg-purple-dim border-purple">
+                            <div class="swot-label text-purple"><i class="fa-solid fa-skull-crossbones"></i> Threats</div>
+                            <ul id="swot-threats"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card mt-20">
+                    <div class="card-header">
+                        <h3>Competitor Sales Battle Cards</h3>
+                    </div>
+                    <div class="battlecard-container" id="battlecards-list">
+                        <!-- Battlecards -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Briefings -->
+            <section id="tab-briefings" class="tab-pane">
+                <div class="section-title">
+                    <h2>Weekly Intelligence Briefing Assembly</h2>
+                    <p>Executive briefs adapted for Sales and Product engineering departments.</p>
+                </div>
+
+                <div class="briefing-tab-selector">
+                    <button class="brief-sub-tab active" id="btn-brief-exec" onclick="switchBriefingSubTab('exec')">Executive Briefing</button>
+                    <button class="brief-sub-tab" id="btn-brief-sales" onclick="switchBriefingSubTab('sales')">Sales Variant</button>
+                    <button class="brief-sub-tab" id="btn-brief-product" onclick="switchBriefingSubTab('product')">Product Variant</button>
+                </div>
+
+                <div class="glass-card mt-10">
+                    <div class="briefing-view-area markdown-body" id="briefing-rendered-area">
+                        <!-- Briefing text parsed dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Industry News & Articles Search -->
+            <section id="tab-news-search" class="tab-pane">
+                <div class="section-title">
+                    <h2>Industry News & Articles Search</h2>
+                    <p>Retrieve and synthesize recent tech industry news, product announcements, and articles using Gemini AI.</p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="search-form-group">
+                        <input type="text" id="news-search-input" class="form-control-custom" placeholder="Enter keywords (e.g., 'Slack pricing', 'Zoom AI Companion')...">
+                        <button class="btn btn-primary" id="btn-news-search" onclick="searchIndustryNews()">
+                            <i class="fa-solid fa-magnifying-glass"></i> Search News
+                        </button>
+                    </div>
+                </div>
+
+                <div class="news-results-layout mt-20" id="news-results-container">
+                    <div class="text-center text-muted pad-40">
+                        <i class="fa-solid fa-newspaper text-dim icon-huge"></i>
+                        <p class="mt-10">Enter a query above to search recent tech industry news and articles.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Controls -->
+            <section id="tab-controls" class="tab-pane">
+                <div class="section-title">
+                    <h2>Agent Control Center</h2>
+                    <p>Manually run pipelines, check health, and view system diagnostic logs.</p>
+                </div>
+
+                <div class="grid-2-cols">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3>Execution Pipeline Parameters</h3>
+                        </div>
+                        <div class="control-panel-buttons">
+                            <button class="btn btn-primary btn-block" onclick="runIngestionPipelineManual()">
+                                <i class="fa-solid fa-globe"></i> Ingest Competitor Snapshots & News
+                            </button>
+                            <button class="btn btn-primary btn-block" onclick="runSentimentPipelineManual()">
+                                <i class="fa-solid fa-face-smile"></i> Run Sentiment Normalization
+                            </button>
+                            <button class="btn btn-primary btn-block" onclick="runSynthesisPipelineManual()">
+                                <i class="fa-solid fa-brain"></i> Trigger Gemini Strategic Synthesis
+                            </button>
+                            <button class="btn btn-block bg-green-dim text-green border-green-dim" onclick="triggerPipelineRun()">
+                                <i class="fa-solid fa-rotate"></i> Run Full Scheduled Pipeline Job
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card flex-column">
+                        <div class="card-header">
+                            <h3>Live Engine Logging Terminal</h3>
+                        </div>
+                        <div class="console-box" id="terminal-console-log">
+                            <div class="terminal-line text-cyan">[SYSTEM] Ingestion monitoring active. Ready to trigger pipelines.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Competitor Modal -->
+    <div id="add-competitor-modal" class="modal-overlay" style="display: none;">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3>Add New Competitor</h3>
+                <button class="btn-close" onclick="closeAddCompetitorModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body mt-10">
+                <div class="form-group-vertical">
+                    <label for="new-comp-name">Competitor Company Name</label>
+                    <input type="text" id="new-comp-name" class="form-control-custom" placeholder="e.g., Discord">
+                </div>
+                <div class="form-group-vertical mt-10">
+                    <label for="new-comp-url">Official Website URL</label>
+                    <input type="url" id="new-comp-url" class="form-control-custom" placeholder="e.g., https://discord.com">
+                </div>
+                <div class="form-group-vertical mt-10">
+                    <label for="new-comp-query">News Search Query (Optional)</label>
+                    <input type="text" id="new-comp-query" class="form-control-custom" placeholder="e.g., Discord 'pricing' OR 'feature'">
+                </div>
+                <div class="form-group-vertical mt-10">
+                    <label for="new-comp-priority">Monitoring Priority</label>
+                    <select id="new-comp-priority" class="form-control-custom">
+                        <option value="HIGH">HIGH</option>
+                        <option value="MEDIUM" selected>MEDIUM</option>
+                        <option value="LOW">LOW</option>
+                    </select>
+                </div>
+                <div class="modal-actions mt-20">
+                    <button class="btn btn-secondary" onclick="closeAddCompetitorModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="submitAddCompetitor()">
+                        <i class="fa-solid fa-plus"></i> Add Competitor
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>
