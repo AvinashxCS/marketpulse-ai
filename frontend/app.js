@@ -2,7 +2,7 @@
    MarketPulse AI Frontend Application Logic
 ------------------------------------------------------- */
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = window.location.protocol === 'file:' ? "http://127.0.0.1:8000" : "";
 
 // Global Chart Instances
 let sentimentOverviewChartObj = null;
